@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Made Especially For You ✨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #2b1b23;
+      --bg-bottom: #1d1217;
+      --card-bg: #181215;
+      --inner-card-bg: #1e151a;
+      --pink-heading: #d95f96;
+      --pink-bright: #e86ca3;
+      --pink-button: #e55d9d;
+      --pink-button-hover: #f06ba9;
+      --pink-border: rgba(244, 114, 182, 0.22);
+      --text-muted: #c7bdc2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 50% 15%, #34202a 0%, #24161d 50%, #1a1015 100%);
+      color: var(--text-muted);
+      min-height: 100vh;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .font-serif-poetic {
+      font-family: 'Lora', serif;
+    }
+
+    /* Floating Background Emojis */
+    .floating-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floater {
+      position: absolute;
+      opacity: 0.78;
+      animation: drift 16s ease-in-out infinite alternate;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+      user-select: none;
+    }
+
+    @keyframes drift {
+      0% {
+        transform: translateY(0px) rotate(-6deg) scale(1);
+      }
+      50% {
+        transform: translateY(-16px) rotate(6deg) scale(1.05);
+      }
+      100% {
+        transform: translateY(8px) rotate(-4deg) scale(0.98);
+      }
+    }
+
+    /* Dark Plum Card Styling */
+    .plum-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--pink-border);
+      border-radius: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .inner-box {
+      background-color: var(--inner-card-bg);
+      border: 1px solid rgba(244, 114, 182, 0.24);
+      border-radius: 18px;
+    }
+
+    .pill-badge {
+      background-color: rgba(34, 21, 28, 0.85);
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      color: #d96b9e;
+    }
+
+    /* Wavy Underline under Cutie */
+    .wavy-cutie {
+      position: relative;
+      display: inline-block;
+      color: #e2689f;
+    }
+
+    .wavy-cutie::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -8px;
+      height: 10px;
+      background-repeat: repeat-x;
+      background-size: 22px 10px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10'%3E%3Cpath d='M0 6 Q 5.5 0, 11 6 T 22 6' fill='none' stroke='%23f9c6d9' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+    }
+
+    /* Primary Bubble Pink Button */
+    .btn-pink {
+      background-color: var(--pink-button);
+      color: #ffffff;
+      font-weight: 600;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 6px 20px rgba(229, 93, 157, 0.32);
+    }
+
+    .btn-pink:hover {
+      background-color: var(--pink-button-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(229, 93, 157, 0.45);
+    }
+
+    .btn-pink:active {
+      transform: translateY(0px) scale(0.98);
+    }
+
+    /* Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      background: #2f2027;
+      border-radius: 999px;
+      outline: none;
+      border: 1px solid rgba(244, 114, 182, 0.2);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #e86ca3;
+      cursor: pointer;
+      border: 3px solid #2b1b23;
+      box-shadow: 0 0 12px rgba(232, 108, 163, 0.65);
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #e86ca3;
+      cursor: pointer;
+      border: 3px solid #2b1b23;
+      box-shadow: 0 0 12px rgba(232, 108, 163, 0.65);
+    }
+
+    /* Card Flip Animation */
+    .note-fade {
+      animation: notePop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes notePop {
+      0% {
+        opacity: 0;
+        transform: translateY(8px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-500/30 selection:text-pink-200">
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Floating Background Icons -->
+  <div class="floating-layer" id="floatingLayer" aria-hidden="true"></div>
+
+  <!-- Top Right Personalize Button -->
+  <div class="fixed top-5 right-5 z-40">
+    <button
+      id="openModalBtn"
+      class="flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium text-[#d8aebf] bg-[#24161d]/90 hover:bg-[#311e27] border border-pink-400/25 shadow-lg backdrop-blur-md transition-all cursor-pointer"
+    >
+      <span>✨</span>
+      <span>Personalize</span>
+    </button>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 max-w-xl mx-auto px-4 pt-12 pb-24 flex flex-col items-center">
+    <!-- Hero Header -->
+    <header class="text-center mb-10">
+      <div class="pill-badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-bold tracking-widest uppercase mb-6">
+        <span>🎀</span>
+        <span id="topBadgeText">MADE ESPECIALLY FOR YOU</span>
+        <span>🎀</span>
+      </div>
+
+      <h1 class="text-5xl sm:text-[54px] font-bold tracking-tight text-[#d95f96] mb-6 leading-tight">
+        <span id="heroGreeting">Hey</span>
+        <span id="heroName" class="wavy-cutie ml-1">Cutie</span>
+        <span class="inline-block ml-1.5 text-4xl sm:text-5xl align-middle">✨</span>
+      </h1>
+
+      <p id="heroSubtitle" class="text-[15px] sm:text-base text-[#c7bdc2] max-w-md mx-auto leading-relaxed">
+        I made a tiny corner of the internet just for you because talking to you has genuinely become my favorite part of the day.
+      </p>
+    </header>
+
+    <!-- Section 1: Little Things I Notice -->
+    <section class="w-full plum-card p-6 sm:p-8 mb-8">
+      <div class="flex items-center justify-center gap-2 text-xs font-bold tracking-widest uppercase text-[#d96b9e] mb-5">
+        <span>💗</span>
+        <span>LITTLE THINGS I NOTICE</span>
+        <span>💗</span>
+      </div>
+
+      <div class="inner-box relative px-6 py-8 sm:py-10 text-center min-h-[175px] flex flex-col items-center justify-center mb-6">
+        <div id="noteContent" class="note-fade flex flex-col items-center">
+          <div id="noteEmoji" class="text-3xl sm:text-4xl mb-3">🌸</div>
+          <p id="noteText" class="font-display text-lg sm:text-[19px] font-medium text-[#d95f96] max-w-sm leading-snug">
+            How effortlessly funny you are without even trying.
+          </p>
+        </div>
+        <span id="noteCounter" class="absolute bottom-3 right-4 text-[11px] font-medium text-[#9f8d96]">
+          1 / 5
+        </span>
+      </div>
+
+      <div class="flex items-center justify-center gap-3">
+        <button
+          id="prevNoteBtn"
+          aria-label="Previous Note"
+          class="w-11 h-11 rounded-full bg-[#2a1d23] hover:bg-[#38262e] border border-pink-400/20 text-[#d96b9e] flex items-center justify-center transition-colors cursor-pointer"
+        >
+          ←
+        </button>
+        <button
+          id="nextNoteBtn"
+          class="btn-pink px-7 py-3 rounded-full text-sm flex items-center gap-2 cursor-pointer"
+        >
+          <span>Next Note</span>
+          <span>✨</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 2: Official "Autistic" Vibe Check (Inside Joke Lab) -->
+    <section class="w-full plum-card p-6 sm:p-8 mb-8">
+      <div class="text-center mb-6">
+        <div class="pill-badge inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-semibold mb-3">
+          <span>🧠</span>
+          <span>✨</span>
+          <span>Inside Joke Lab</span>
+        </div>
+
+        <h2 id="jokeTitle" class="text-2xl sm:text-[28px] font-bold text-[#d95f96] mb-2.5">
+          Official "Autistic" Vibe Check
+        </h2>
+
+        <p id="jokeDesc" class="text-xs sm:text-[13.5px] text-[#c7bdc2] max-w-md mx-auto leading-relaxed">
+          Since I always affectionately call you autistic when you get super excited or hyperfixated—let's run an official diagnostic scan on your unmatched energy.
+        </p>
+      </div>
+
+      <div class="inner-box p-5 sm:p-6">
+        <div class="flex items-center justify-between text-xs font-semibold mb-3">
+          <span class="text-[#d6c8cf]">Current Hyperfixation &amp; Silly Level:</span>
+          <span id="sliderBadge" class="px-2.5 py-0.5 rounded-full bg-[#36202a] text-[#e86ca3] border border-pink-400/25">
+            100%
+          </span>
+        </div>
+
+        <input
+          id="vibeSlider"
+          type="range"
+          min="1"
+          max="100"
+          value="100"
+          class="mb-4"
+        />
+
+        <div class="rounded-xl bg-[#160f13] border border-dashed border-pink-400/25 px-4 py-3.5 text-center">
+          <p id="vibeVerdict" class="text-xs sm:text-sm font-medium text-[#e86ca3]">
+            "Certified 10/10 adorable &amp; wonderfully chaotic" 🍓
+          </p>
+        </div>
+
+        <div class="mt-4 flex justify-center">
+          <button
+            id="scanBtn"
+            class="px-5 py-2 rounded-full text-xs font-semibold bg-[#2d1d25] hover:bg-[#3a2530] text-[#f3a6c8] border border-pink-400/25 transition-all cursor-pointer"
+          >
+            Re-run Diagnostic Scan 🔍
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Poetic Note -->
+    <section class="w-full plum-card p-6 sm:p-8 mb-8">
+      <div class="flex items-center justify-center gap-2 text-xs font-bold tracking-widest uppercase text-[#d96b9e] mb-4">
+        <span>🌙</span>
+        <span>A QUIET THOUGHT</span>
+        <span>🌙</span>
+      </div>
+
+      <h2 id="letterTitle" class="text-2xl sm:text-[26px] font-bold text-[#d95f96] text-center mb-5">
+        Something I Didn't Expect
+      </h2>
+
+      <div class="inner-box relative px-6 py-7 sm:px-8 sm:py-8">
+        <span class="absolute top-3 left-4 text-3xl font-serif-poetic text-pink-400/25 select-none">“</span>
+
+        <div id="letterBody" class="font-serif-poetic italic text-[14.5px] sm:text-[15.5px] text-[#ded3d8] leading-relaxed space-y-4">
+          <p>
+            I wasn’t really looking for anything when our paths crossed—no grand plans, no expectations, just ordinary days passing by like they always do.
+          </p>
+          <p>
+            Yet somehow, somewhere between our random conversations and effortless laughs, you quietly became the brightest surprise I didn’t know I was waiting for.
+          </p>
+          <p>
+            I’m genuinely glad I met you—and more than anything, I’d really love the chance to keep getting to know you better, one conversation at a time.
+          </p>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-pink-400/15 flex items-center justify-between text-xs text-[#b59aa7]">
+          <span class="font-serif-poetic italic">No rush, just genuine appreciation</span>
+          <span>🌷</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Playful Closing Question -->
+    <section class="w-full plum-card p-6 sm:p-8 text-center">
+      <div class="text-3xl mb-2">💌</div>
+      <h2 id="closingTitle" class="text-2xl sm:text-[26px] font-bold text-[#d95f96] mb-2">
+        So, what do you say?
+      </h2>
+      <p id="closingSubtitle" class="text-xs sm:text-sm text-[#c7bdc2] max-w-sm mx-auto mb-6 leading-relaxed">
+        Down to keep hanging out, sharing hyperfixations, and letting me get to know you even better?
+      </p>
+
+      <div id="closingActions" class="relative flex flex-wrap items-center justify-center gap-3 min-h-[52px]">
+        <button
+          id="yesBtn"
+          class="btn-pink px-7 py-3 rounded-full text-sm cursor-pointer"
+        >
+          Yes, obviously 💖
+        </button>
+        <button
+          id="noBtn"
+          class="px-5 py-3 rounded-full text-xs font-medium bg-[#2a1d23] text-[#b49fa9] border border-pink-400/20 transition-all cursor-pointer"
+        >
+          Let me think... 🤔
+        </button>
+      </div>
+
+      <div id="yesResponse" class="hidden mt-4 inner-box p-4 text-center note-fade">
+        <p id="yesMessage" class="font-display text-base sm:text-lg font-medium text-[#e86ca3]">
+          Best answer ever. Looking forward to our next chat already ✨🍓
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Personalize Modal -->
+  <div
+    id="personalizeModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+  >
+    <div class="plum-card w-full max-w-lg max-h-[88vh] overflow-y-auto p-6 sm:p-7">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-xl font-bold text-[#d95f96]">✨ Personalize Page</h3>
+        <button
+          id="closeModalBtn"
+          class="w-8 h-8 rounded-full bg-[#2a1d23] text-[#c7bdc2] hover:text-white flex items-center justify-center cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-4 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[#d6c8cf] font-semibold mb-1">Greeting</label>
+            <input id="inputGreeting" type="text" class="w-full rounded-xl bg-[#1e151a] border border-pink-400/25 px-3 py-2 text-white focus:outline-none focus:border-pink-400" />
+          </div>
+          <div>
+            <label class="block text-[#d6c8cf] font-semibold mb-1">Her Name / Nickname</label>
+            <input id="inputName" type="text" class="w-full rounded-xl bg-[#1e151a] border border-pink-400/25 px-3 py-2 text-white focus:outline-none focus:border-pink-400" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[#d6c8cf] font-semibold mb-1">Hero Subtitle</label>
+          <textarea id="inputSubtitle" rows="2" class="w-full rounded-xl bg-[#1e151a] border border-pink-400/25 px-3 py-2 text-white focus:outline-none focus:border-pink-400"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-[#d6c8cf] font-semibold mb-1">Note Cards (one per line)</label>
+          <textarea id="inputNotes" rows="4" class="w-full rounded-xl bg-[#1e151a] border border-pink-400/25 px-3 py-2 text-white focus:outline-none focus:border-pink-400"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-[#d6c8cf] font-semibold mb-1">Inside Joke Description</label>
+          <textarea id="inputJokeDesc" rows="2" class="w-full rounded-xl bg-[#1e151a] border border-pink-400/25 px-3 py-2 text-white focus:outline-none focus:border-pink-400"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-[#d6c8cf] font-semibold mb-1">Poetic Letter Title</label>
+          <input id="inputLetterTitle" type="text" class="w-full rounded-xl bg-[#1e151a] border border-pink-400/25 px-3 py-2 text-white focus:outline-none focus:border-pink-400" />
+        </div>
+
+        <div>
+          <label class="block text-[#d6c8cf] font-semibold mb-1">Poetic Letter Paragraphs (separate with blank line)</label>
+          <textarea id="inputLetterBody" rows="5" class="w-full rounded-xl bg-[#1e151a] border border-pink-400/25 px-3 py-2 text-white focus:outline-none focus:border-pink-400"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-[#d6c8cf] font-semibold mb-1">Closing Question</label>
+          <input id="inputClosingSubtitle" type="text" class="w-full rounded-xl bg-[#1e151a] border border-pink-400/25 px-3 py-2 text-white focus:outline-none focus:border-pink-400" />
+        </div>
+      </div>
+
+      <div class="mt-6 flex items-center justify-between gap-3">
+        <button
+          id="resetDefaultBtn"
+          class="px-4 py-2 rounded-full text-xs text-[#b49fa9] hover:text-white bg-[#2a1d23] cursor-pointer"
+        >
+          Reset Defaults
+        </button>
+        <button
+          id="saveModalBtn"
+          class="btn-pink px-6 py-2.5 rounded-full text-xs cursor-pointer"
+        >
+          Save Changes ✨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const defaultConfig = {
+      greeting: "Hey",
+      name: "Cutie",
+      subtitle: "I made a tiny corner of the internet just for you because talking to you has genuinely become my favorite part of the day.",
+      notes: [
+        { emoji: "🌸", text: "How effortlessly funny you are without even trying." },
+        { emoji: "✨", text: "The way your eyes light up whenever you talk about your favorite things." },
+        { emoji: "🍓", text: "How talking to you instantly makes even a tiring day feel lighter." },
+        { emoji: "🎀", text: "Your completely unfiltered, wonderfully chaotic sense of humor." },
+        { emoji: "💌", text: "How easy and natural every single conversation with you feels." }
+      ],
+      jokeDesc: "Since I always affectionately call you autistic when you get super excited or hyperfixated—let's run an official diagnostic scan on your unmatched energy.",
+      letterTitle: "Something I Didn't Expect",
+      letterParagraphs: [
+        "I wasn’t really looking for anything when our paths crossed—no grand plans, no expectations, just ordinary days passing by like they always do.",
+        "Yet somehow, somewhere between our random conversations and effortless laughs, you quietly became the brightest surprise I didn’t know I was waiting for.",
+        "I’m genuinely glad I met you—and more than anything, I’d really love the chance to keep getting to know you better, one conversation at a time."
+      ],
+      closingSubtitle: "Down to keep hanging out, sharing hyperfixations, and letting me get to know you even better?"
+    };
+
+    const noteEmojis = ["🌸", "✨", "🍓", "🎀", "💌", "🌷", "💖"];
+    let config = JSON.parse(localStorage.getItem("darkPlumGiftConfig")) || structuredClone(defaultConfig);
+    let currentNoteIndex = 0;
+
+    // Populate floating background icons
+    const floatingIcons = ["🎀", "✨", "🤍", "🍓", "🌸", "💖", "⭐", "🎀", "🌸", "✨"];
+    const floatingPositions = [
+      { top: "5%", left: "52%", size: "18px", delay: "0s" },
+      { top: "24%", left: "9%", size: "22px", delay: "1.5s" },
+      { top: "35%", left: "6%", size: "18px", delay: "3s" },
+      { top: "62%", left: "13%", size: "20px", delay: "2s" },
+      { top: "27%", left: "83%", size: "20px", delay: "1s" },
+      { top: "48%", left: "83%", size: "21px", delay: "2.5s" },
+      { top: "1%", left: "77%", size: "18px", delay: "4s" },
+      { top: "78%", left: "8%", size: "17px", delay: "1.8s" },
+      { top: "82%", left: "88%", size: "20px", delay: "3.2s" }
+    ];
+
+    const floatingLayer = document.getElementById("floatingLayer");
+    floatingPositions.forEach((pos, i) => {
+      const el = document.createElement("span");
+      el.className = "floater";
+      el.textContent = floatingIcons[i % floatingIcons.length];
+      el.style.top = pos.top;
+      el.style.left = pos.left;
+      el.style.fontSize = pos.size;
+      el.style.animationDelay = pos.delay;
+      floatingLayer.appendChild(el);
+    });
+
+    function renderPage() {
+      document.getElementById("heroGreeting").textContent = config.greeting;
+      document.getElementById("heroName").textContent = config.name;
+      document.getElementById("heroSubtitle").textContent = config.subtitle;
+      document.getElementById("jokeDesc").textContent = config.jokeDesc;
+      document.getElementById("letterTitle").textContent = config.letterTitle;
+      document.getElementById("closingSubtitle").textContent = config.closingSubtitle;
+
+      const letterBody = document.getElementById("letterBody");
+      letterBody.innerHTML = "";
+      config.letterParagraphs.forEach(pText => {
+        const p = document.createElement("p");
+        p.textContent = pText;
+        letterBody.appendChild(p);
+      });
+
+      renderNote();
+    }
+
+    function renderNote() {
+      if (!config.notes.length) return;
+      if (currentNoteIndex >= config.notes.length) currentNoteIndex = 0;
+      const item = config.notes[currentNoteIndex];
+      const noteContent = document.getElementById("noteContent");
+
+      noteContent.classList.remove("note-fade");
+      void noteContent.offsetWidth;
+      noteContent.classList.add("note-fade");
+
+      document.getElementById("noteEmoji").textContent = item.emoji || noteEmojis[currentNoteIndex % noteEmojis.length];
+      document.getElementById("noteText").textContent = item.text;
+      document.getElementById("noteCounter").textContent = `${currentNoteIndex + 1} / ${config.notes.length}`;
+    }
+
+    document.getElementById("nextNoteBtn").addEventListener("click", () => {
+      currentNoteIndex = (currentNoteIndex + 1) % config.notes.length;
+      renderNote();
+    });
+
+    document.getElementById("prevNoteBtn").addEventListener("click", () => {
+      currentNoteIndex = (currentNoteIndex - 1 + config.notes.length) % config.notes.length;
+      renderNote();
+    });
+
+    // Vibe Check Slider Logic
+    const vibeSlider = document.getElementById("vibeSlider");
+    const sliderBadge = document.getElementById("sliderBadge");
+    const vibeVerdict = document.getElementById("vibeVerdict");
+
+    function updateVibeVerdict(val) {
+      sliderBadge.textContent = `${val}%`;
+      if (val < 35) {
+        vibeVerdict.textContent = '"Suspiciously calm... definitely charging up for the next random tangent" 🔋';
+      } else if (val < 70) {
+        vibeVerdict.textContent = '"Dangerously charming & mid-hyperfixation mode" ✨';
+      } else if (val < 95) {
+        vibeVerdict.textContent = '"Peak silly energy detected—100% impossible not to smile around" 🌸';
+      } else {
+        vibeVerdict.textContent = '"Certified 10/10 adorable & wonderfully chaotic" 🍓';
+      }
+    }
+
+    vibeSlider.addEventListener("input", (e) => updateVibeVerdict(Number(e.target.value)));
+
+    document.getElementById("scanBtn").addEventListener("click", () => {
+      vibeVerdict.textContent = "Scanning unmatched energy levels... 📡✨";
+      setTimeout(() => {
+        vibeSlider.value = 100;
+        updateVibeVerdict(100);
+      }, 450);
+    });
+
+    // Playful Closing Question & Confetti
+    const noBtn = document.getElementById("noBtn");
+    const noTexts = [
+      "Are you sure? 👀",
+      "Nice try 😌",
+      "Button broken, click Yes 🎀",
+      "Too slow! ✨"
+    ];
+    let noCount = 0;
+
+    function dodgeButton() {
+      const offsetX = (Math.random() - 0.5) * 140;
+      const offsetY = (Math.random() - 0.5) * 55;
+      noBtn.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+      noBtn.textContent = noTexts[noCount % noTexts.length];
+      noCount++;
+    }
+
+    noBtn.addEventListener("mouseenter", dodgeButton);
+    noBtn.addEventListener("click", dodgeButton);
+
+    document.getElementById("yesBtn").addEventListener("click", () => {
+      document.getElementById("yesResponse").classList.remove("hidden");
+      noBtn.classList.add("hidden");
+      launchConfetti();
+    });
+
+    function launchConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#e86ca3", "#f9c6d9", "#d95f96", "#ffffff", "#f472b6"];
+      const pieces = Array.from({ length: 90 }, () => ({
+        x: canvas.width / 2,
+        y: canvas.height * 0.65,
+        vx: (Math.random() - 0.5) * 14,
+        vy: Math.random() * -14 - 4,
+        size: Math.random() * 7 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360
+      }));
+
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.35;
+          p.rot += 6;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 110) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      animate();
+    }
+
+    // Personalize Modal Controls
+    const modal = document.getElementById("personalizeModal");
+
+    document.getElementById("openModalBtn").addEventListener("click", () => {
+      document.getElementById("inputGreeting").value = config.greeting;
+      document.getElementById("inputName").value = config.name;
+      document.getElementById("inputSubtitle").value = config.subtitle;
+      document.getElementById("inputNotes").value = config.notes.map(n => n.text).join("\n");
+      document.getElementById("inputJokeDesc").value = config.jokeDesc;
+      document.getElementById("inputLetterTitle").value = config.letterTitle;
+      document.getElementById("inputLetterBody").value = config.letterParagraphs.join("\n\n");
+      document.getElementById("inputClosingSubtitle").value = config.closingSubtitle;
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    });
+
+    function closeModal() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.getElementById("saveModalBtn").addEventListener("click", () => {
+      const rawNotes = document.getElementById("inputNotes").value
+        .split("\n")
+        .map(line => line.trim())
+        .filter(Boolean);
+
+      const rawParagraphs = document.getElementById("inputLetterBody").value
+        .split(/\n\s*\n/)
+        .map(p => p.trim())
+        .filter(Boolean);
+
+      config = {
+        greeting: document.getElementById("inputGreeting").value.trim() || defaultConfig.greeting,
+        name: document.getElementById("inputName").value.trim() || defaultConfig.name,
+        subtitle: document.getElementById("inputSubtitle").value.trim() || defaultConfig.subtitle,
+        notes: rawNotes.length
+          ? rawNotes.map((text, idx) => ({ emoji: noteEmojis[idx % noteEmojis.length], text }))
+          : structuredClone(defaultConfig.notes),
+        jokeDesc: document.getElementById("inputJokeDesc").value.trim() || defaultConfig.jokeDesc,
+        letterTitle: document.getElementById("inputLetterTitle").value.trim() || defaultConfig.letterTitle,
+        letterParagraphs: rawParagraphs.length ? rawParagraphs : structuredClone(defaultConfig.letterParagraphs),
+        closingSubtitle: document.getElementById("inputClosingSubtitle").value.trim() || defaultConfig.closingSubtitle
+      };
+
+      localStorage.setItem("darkPlumGiftConfig", JSON.stringify(config));
+      currentNoteIndex = 0;
+      renderPage();
+      closeModal();
+    });
+
+    document.getElementById("resetDefaultBtn").addEventListener("click", () => {
+      localStorage.removeItem("darkPlumGiftConfig");
+      config = structuredClone(defaultConfig);
+      currentNoteIndex = 0;
+      renderPage();
+      closeModal();
+    });
+
+    renderPage();
+  </script>
+</body>
+</html>
